@@ -1,0 +1,457 @@
+/* =============================================================================
+   WanderDeck Pro — CSS (Glassmorphism + Design Neutra + Neon)
+   ============================================================================= */
+
+/* ─── VARIÁVEIS DE CORES ───────────────────────────────────────────────────── */
+:root {
+    --color-bg-primary: #0f0f1a;
+    --color-bg-secondary: #1a1a2e;
+    --color-surface-glass: rgba(26, 26, 46, 0.35);
+    --color-surface-hover: rgba(26, 26, 46, 0.50);
+    --color-border-subtle: rgba(0, 212, 170, 0.15);
+    --color-border-hover: rgba(0, 212, 170, 0.35);
+    --color-text-primary: #e0e0ff;
+    --color-text-secondary: #a0a0d0;
+    --color-text-muted: #707090;
+    --color-accent-cyan: #00d4aa;
+    --color-accent-green: #1ade88;
+    --color-accent-danger: #e94560;
+    --color-accent-warning: #ffa500;
+    
+    /* Espaçamento */
+    --spacing-xs: 4px;
+    --spacing-sm: 8px;
+    --spacing-md: 12px;
+    --spacing-lg: 16px;
+    --spacing-xl: 24px;
+    
+    /* Rounded */
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    
+    /* Transições */
+    --transition-fast: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ─── RESET E BASE ──────────────────────────────────────────────────────── */
+
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+}
+
+body {
+    background: linear-gradient(135deg, var(--color-bg-primary) 0%, #1a1a35 100%);
+    color: var(--color-text-primary);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Helvetica Neue", sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    overflow-x: hidden;
+    overscroll-behavior: none;
+    touch-action: manipulation;
+    
+    /* Safe area para notches e barras de status */
+    padding-top: max(0, env(safe-area-inset-top));
+    padding-bottom: max(0, env(safe-area-inset-bottom));
+    padding-left: max(0, env(safe-area-inset-left));
+    padding-right: max(0, env(safe-area-inset-right));
+    
+    display: flex;
+    flex-direction: column;
+    min-height: 100dvh;
+    margin: 0;
+}
+
+/* Previne o tap highlight highlight no mobile */
+input, button, select {
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* ─── CABEÇALHO ───────────────────────────────────────────────────────── */
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    
+    background: var(--color-surface-glass);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--color-border-subtle);
+    border-radius: 0;
+    
+    padding: max(8px, env(safe-area-inset-top)) var(--spacing-md) var(--spacing-md) var(--spacing-md);
+    margin: 0;
+    gap: var(--spacing-md);
+    
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+    animation: slideDown 0.5s var(--transition-smooth);
+    flex-shrink: 0;
+}
+
+.header__logo {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+}
+
+.header__icon {
+    width: 28px;
+    height: 28px;
+    color: var(--color-accent-cyan);
+    stroke-width: 1.5;
+    animation: spin 3s linear infinite;
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.header__title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    background: linear-gradient(135deg, var(--color-accent-cyan), var(--color-accent-green));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Status Indicator */
+.status-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--color-text-muted);
+    box-shadow: 0 0 8px rgba(112, 112, 144, 0.5);
+    transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.status-dot.online {
+    background: var(--color-accent-cyan);
+    box-shadow: 0 0 12px rgba(0, 212, 170, 0.8), inset 0 0 4px rgba(0, 212, 170, 0.4);
+    animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.status-dot.offline {
+    background: var(--color-accent-danger);
+    box-shadow: 0 0 8px rgba(233, 69, 96, 0.6);
+}
+
+@keyframes pulse-glow {
+    0%, 100% { box-shadow: 0 0 12px rgba(0, 212, 170, 0.8), inset 0 0 4px rgba(0, 212, 170, 0.4); }
+    50% { box-shadow: 0 0 20px rgba(0, 212, 170, 1), inset 0 0 8px rgba(0, 212, 170, 0.6); }
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ─── MAIN CONTENT ──────────────────────────────────────────────────────── */
+
+.main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    position: relative;
+    padding: var(--spacing-md);
+    padding-bottom: max(var(--spacing-md), env(safe-area-inset-bottom));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+/* ─── GRADE DE BOTÕES (2 COLUNAS) ──────────────────────────────────────── */
+
+.grade {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing-md);
+    flex: 1;
+    animation: fadeIn 0.6s var(--transition-smooth) 0.2s both;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* ─── CARD DE BOTÃO ───────────────────────────────────────────────────── */
+
+.card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-sm);
+    
+    background: var(--color-surface-glass);
+    backdrop-filter: blur(20px);
+    border: 1.5px solid var(--color-border-subtle);
+    border-radius: var(--radius-md);
+    
+    padding: var(--spacing-md);
+    aspect-ratio: 1;
+    
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-align: center;
+    color: var(--color-text-primary);
+    cursor: pointer;
+    user-select: none;
+    
+    transition: var(--transition-fast);
+    position: relative;
+    overflow: hidden;
+    
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+}
+
+/* Pseudo-elemento para efeito glassmorphism extra */
+.card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.05), transparent);
+    pointer-events: none;
+}
+
+/* Imagem dentro do card */
+.card__image {
+    width: 56px;
+    height: 56px;
+    object-fit: contain;
+    opacity: 0.95;
+    transition: transform 0.3s ease;
+    font-size: 48px;
+    line-height: 1;
+}
+
+.card__label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    line-height: 1.3;
+    word-break: break-word;
+}
+
+/* ─── ESTADO: HOVER ───────────────────────────────────────────────────── */
+
+.card:hover {
+    background: var(--color-surface-hover);
+    border-color: var(--color-border-hover);
+    box-shadow: 0 8px 24px rgba(0, 212, 170, 0.15);
+    transform: translateY(-2px);
+}
+
+.card:hover .card__image {
+    transform: scale(1.1);
+}
+
+/* ─── ESTADO: ATIVO (TOQUE) ───────────────────────────────────────────– */
+
+.card:active {
+    transform: scale(0.95);
+    background: var(--color-surface-hover);
+}
+
+/* ─── FEEDBACK: SUCESSO ───────────────────────────────────────────────── */
+
+.card.state-success {
+    background: rgba(26, 222, 136, 0.15);
+    border-color: var(--color-accent-green);
+    animation: successPulse 0.6s ease-out;
+}
+
+.card.state-success::after {
+    content: '✓';
+    position: absolute;
+    font-size: 2rem;
+    color: var(--color-accent-green);
+    opacity: 0;
+    animation: checkmark 0.5s cubic-bezier(0.68, -0.55, 0.27, 1.55) forwards;
+}
+
+@keyframes successPulse {
+    0% {
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2),
+                    0 0 0 0 rgba(26, 222, 136, 0.7);
+    }
+    50% {
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2),
+                    0 0 0 20px rgba(26, 222, 136, 0);
+    }
+    100% {
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2),
+                    0 0 0 0 rgba(26, 222, 136, 0);
+    }
+}
+
+@keyframes checkmark {
+    0% {
+        opacity: 1;
+        transform: scale(0) rotate(-45deg);
+    }
+    50% {
+        transform: scale(1.2);
+    }
+    100% {
+        opacity: 0;
+        transform: scale(1) rotate(0deg);
+    }
+}
+
+/* ─── FEEDBACK: ERRO ──────────────────────────────────────────────────– */
+
+.card.state-error {
+    background: rgba(233, 69, 96, 0.15);
+    border-color: var(--color-accent-danger);
+    animation: errorShake 0.4s ease-out;
+}
+
+@keyframes errorShake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-4px); }
+    75% { transform: translateX(4px); }
+}
+
+/* ─── LOADING ─────────────────────────────────────────────────────────– */
+
+.loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-md);
+    
+    padding: var(--spacing-xl);
+    text-align: center;
+    color: var(--color-text-secondary);
+}
+
+.loading--hidden {
+    display: none;
+}
+
+.loading__spinner {
+    width: 40px;
+    height: 40px;
+    border: 3px solid var(--color-border-subtle);
+    border-top-color: var(--color-accent-cyan);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+/* ─── RODAPÉ ────────────────────────────────────────────────────────── */
+
+.footer {
+    text-align: center;
+    padding: var(--spacing-sm) var(--spacing-md) max(var(--spacing-sm), env(safe-area-inset-bottom)) var(--spacing-md);
+    color: var(--color-text-muted);
+    font-size: 0.75rem;
+    border-top: 1px solid var(--color-border-subtle);
+    background: var(--color-surface-glass);
+    backdrop-filter: blur(10px);
+    border-radius: 0;
+    flex-shrink: 0;
+}
+
+/* ─── RESPONSIVO: TABLETS E TELAS GRANDES ──────────────────────────– */
+
+@media (min-width: 768px) {
+    .grade {
+        grid-template-columns: repeat(3, 1fr);
+        gap: var(--spacing-xl);
+    }
+    
+    .card {
+        min-height: 140px;
+        font-size: 1rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .grade {
+        grid-template-columns: repeat(4, 1fr);
+    }
+    
+    .card {
+        min-height: 160px;
+    }
+}
+
+/* ─── RESPONSIVO: TELAS MUITO PEQUENAS ──────────────────────────────– */
+
+@media (max-width: 340px) {
+    .grade {
+        gap: var(--spacing-md);
+    }
+    
+    .card {
+        min-height: 100px;
+        padding: var(--spacing-md);
+    }
+    
+    .header {
+        padding: var(--spacing-md);
+        margin-bottom: var(--spacing-md);
+    }
+    
+    .header__title {
+        font-size: 1rem;
+    }
+}
+
+/* ─── ACESSIBILIDADE ────────────────────────────────────────────────– */
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+@media (prefers-color-scheme: dark) {
+    /* Já está em dark mode por padrão */
+}
+
+/* ─── LANDSCAPE ─────────────────────────────────────────────────────– */
+
+@media (max-height: 500px) and (orientation: landscape) {
+    .header {
+        margin-bottom: var(--spacing-md);
+        padding: var(--spacing-sm) var(--spacing-lg);
+    }
+    
+    .card {
+        min-height: 90px;
+        padding: var(--spacing-md);
+    }
+}
+
+/* ─── NOTCH / SAFE AREA (iPhone X+) ─────────────────────────────────– */
+
+@supports (padding: max(0px)) {
+    body {
+        padding-top: max(var(--spacing-lg), env(safe-area-inset-top));
+        padding-bottom: max(var(--spacing-lg), env(safe-area-inset-bottom));
+    }
+}

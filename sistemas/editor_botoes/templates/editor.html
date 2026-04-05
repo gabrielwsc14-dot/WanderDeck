@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#0f0f1a">
+    <title>WanderDeck — Editor de Botões</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <style>
+        .editor-main { display: flex; flex-direction: column; gap: 16px; padding: 16px; }
+        .editor-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 16px; }
+        .editor-grid-item { aspect-ratio: 1; padding: 12px; background: rgba(26, 26, 46, 0.5); border: 2px solid rgba(0, 212, 170, 0.15); border-radius: 8px; cursor: pointer; text-align: center; font-size: 12px; transition: all 0.2s; display: flex; align-items: center; justify-content: center; }
+        .editor-grid-item:hover { border-color: rgba(0, 212, 170, 0.35); }
+        .editor-grid-item.active { border-color: #00d4aa; background: rgba(0, 212, 170, 0.1); box-shadow: 0 0 12px rgba(0, 212, 170, 0.3); }
+        .editor-form { background: rgba(26, 26, 46, 0.35); backdrop-filter: blur(20px); border: 1px solid rgba(0, 212, 170, 0.15); border-radius: 12px; padding: 24px; display: flex; flex-direction: column; gap: 16px; }
+        .form-group { display: flex; flex-direction: column; gap: 8px; }
+        .form-group label { font-size: 12px; font-weight: 600; color: #00d4aa; text-transform: uppercase; letter-spacing: 1px; }
+        .form-input { background: rgba(0, 0, 0, 0.3); border: 1px solid rgba(0, 212, 170, 0.15); border-radius: 8px; padding: 12px 16px; color: #e0e0ff; font-family: inherit; font-size: 14px; transition: all 0.15s; }
+        .form-input:focus { outline: none; border-color: #00d4aa; background: rgba(0, 212, 170, 0.05); box-shadow: 0 0 12px rgba(0, 212, 170, 0.2); }
+        .hotkey-wrapper { display: flex; gap: 8px; }
+        .hotkey-wrapper .form-input { flex: 1; font-family: "Courier New", monospace; font-weight: bold; }
+        .capture-btn { background: linear-gradient(135deg, #00d4aa, #1ade88); border: 1px solid #00d4aa; border-radius: 8px; padding: 12px 16px; color: #0f0f1a; font-weight: 600; cursor: pointer; white-space: nowrap; transition: all 0.15s; }
+        .capture-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 16px rgba(0, 212, 170, 0.3); }
+        .capture-btn.capturing { background: #e94560; animation: pulse-red 1s infinite; }
+        @keyframes pulse-red { 0%, 100% { box-shadow: 0 0 0 0 rgba(233, 69, 96, 0.7); } 50% { box-shadow: 0 0 0 10px rgba(233, 69, 96, 0); } }
+        .capture-status { font-size: 12px; color: #707090; min-height: 20px; padding: 8px; border-radius: 8px; background: rgba(0, 0, 0, 0.2); }
+        .capture-status.success { color: #1ade88; background: rgba(26, 222, 136, 0.1); }
+        .capture-status.capturing { color: #ffa500; background: rgba(255, 165, 0, 0.1); animation: pulse-text 1s infinite; }
+        @keyframes pulse-text { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+        .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .btn { padding: 12px 16px; background: rgba(26, 26, 46, 0.5); border: 1px solid rgba(0, 212, 170, 0.15); border-radius: 8px; color: #e0e0ff; font-weight: 600; cursor: pointer; transition: all 0.15s; }
+        .btn:hover { border-color: #00d4aa; }
+        .btn-primary { background: linear-gradient(135deg, #00d4aa, #1ade88); color: #0f0f1a; border-color: #00d4aa; }
+        .btn-primary:hover { box-shadow: 0 8px 16px rgba(0, 212, 170, 0.3); transform: translateY(-2px); }
+        .btn-success { background: linear-gradient(135deg, #1ade88, #00d4aa); color: #0f0f1a; font-weight: bold; width: 100%; }
+        .preview { background: rgba(0, 212, 170, 0.05); border: 1px solid rgba(0, 212, 170, 0.15); border-radius: 8px; padding: 16px; text-align: center; }
+        .preview-button { display: inline-flex; flex-direction: column; gap: 8px; align-items: center; }
+        .preview-icon { font-size: 36px; display: flex; align-items: center; justify-content: center; min-width: 80px; min-height: 80px; }
+        .preview-name { font-size: 14px; font-weight: 600; }
+        @media (max-width: 768px) { .editor-grid { grid-template-columns: repeat(4, 1fr); } .btn-row { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header__logo">
+            <svg class="header__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"></path>
+            </svg>
+            <h1 class="header__title">Editor de Botões</h1>
+        </div>
+        <nav class="header__nav">
+            <a href="/" class="header__link">← Voltar</a>
+        </nav>
+    </header>
+
+    <main class="editor-main">
+        <!-- Grade de Botões -->
+        <div>
+            <h2 style="font-size: 14px; font-weight: 600; color: #00d4aa; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px;">Selecione um Botão</h2>
+            <div class="editor-grid" id="button-grid">
+                <!-- Botões gerados por JS -->
+            </div>
+        </div>
+
+        <!-- Formulário de Edição -->
+        <div class="editor-form">
+            <h2>Editar Botão</h2>
+            <form id="button-form">
+                <div class="form-group">
+                    <label for="button-id">ID do Botão</label>
+                    <input type="text" id="button-id" class="form-input" readonly>
+                </div>
+
+                <div class="form-group">
+                    <label for="button-name">Nome (máx. 20 caracteres)</label>
+                    <input type="text" id="button-name" class="form-input" maxlength="20" placeholder="Ex: Abrir Notepad">
+                </div>
+
+                <div class="form-group">
+                    <label>Atalho de Teclado</label>
+                    <div class="hotkey-wrapper">
+                        <input type="text" id="button-hotkey" class="form-input" placeholder="Clique no botão para capturar..." readonly>
+                        <button type="button" id="capture-button" class="capture-btn">🎯 Capturar</button>
+                    </div>
+                    <div id="capture-status" class="capture-status">Pronto para capturar</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="button-icon">Ícone/Emoji (máx. 30 caracteres)</label>
+                    <input type="text" id="button-icon" class="form-input" maxlength="30" placeholder="Ex: 📝 ou Format">
+                </div>
+
+                <!-- Preview -->
+                <div class="preview">
+                    <div class="preview-button">
+                        <span class="preview-icon" id="preview-icon">📌</span>
+                        <span class="preview-name" id="preview-name">Novo Botão</span>
+                    </div>
+                </div>
+
+                <!-- Botões de Ação -->
+                <div class="btn-row">
+                    <button type="button" id="save-button" class="btn btn-primary">💾 Salvar</button>
+                    <button type="button" id="clear-button" class="btn">🗑️ Limpar</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Salvar Tudo -->
+        <button id="save-all-button" class="btn btn-success">✅ Salvar Todas as Alterações</button>
+    </main>
+
+    <script src="/static/editor.js"></script>
+</body>
+</html>

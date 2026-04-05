@@ -1,0 +1,78 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual Environment
+venv/
+ENV/
+env/
+.venv
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+.project
+.pydevproject
+
+# Flask
+instance/
+.webassets-cache
+.env
+.flaskenv
+
+# Logs
+*.log
+logs/
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# Backups
+*.bak
+*.backup
+*.old
+*~
+
+# OS
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# Project specific
+config_backup.json
+old_*/
+*.spec
+buildozer-errors.txt
+
+# PWA offline cache
+.sw*.json
+offline-cache/
+
+# Temporary files
+temp/
+tmp/
+.tmp/
